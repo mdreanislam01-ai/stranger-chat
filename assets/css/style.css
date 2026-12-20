@@ -22,7 +22,7 @@ html, body { height: 100%; margin: 0; }
 body {
   font-family: var(--font); color: var(--ink); background: var(--bg);
   background-image: radial-gradient(circle at 20% -10%, rgba(91, 61, 245, .18), transparent 45%), radial-gradient(circle at 100% 0%, rgba(255, 122, 69, .16), transparent 40%);
-  background-attachment: fixed; line-height: 1.45; -webkit-tap-highlight-color: transparent;
+  background-repeat: no-repeat; line-height: 1.45; -webkit-tap-highlight-color: transparent;
 }
 a { color: var(--green); }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
