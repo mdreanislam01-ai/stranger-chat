@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Stranger Talk: chat with a random stranger</title>
+  <meta name="description" content="Chat with one random stranger in Bangladesh or worldwide. Text only, free, no signup. Bangla or English.">
+  <meta name="theme-color" content="#eef5f1">
+  <meta property="og:title" content="Stranger Talk: talk to one random stranger">
+  <meta property="og:description" content="Text only. No signup. Type in Bangla or English.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("sc_theme"); } catch (e) {}
+      if (t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Home -->
+  <section id="screen-home" class="screen">
+    <div class="top-bar">
+      <button type="button" class="icon-btn lang" id="lang-btn" aria-label="Language">বাংলা</button>
+      <button type="button" class="icon-btn theme-btn" aria-label="Dark or light mode">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+      </button>
+    </div>
+    <div class="home-inner card">
+      <div class="logo" aria-hidden="true"><span class="dot dot-a"></span><span class="dot dot-b"></span></div>
+      <p class="brand" data-site-name></p>
+      <h1 data-i18n="home_title">Talk to one random stranger.</h1>
+      <p class="lead" data-i18n="home_lead">Text only. No signup.</p>
+      <p class="home-online" id="home-online" hidden><i aria-hidden="true"></i><b id="home-online-count">0</b> <span data-i18n="online_now">strangers online now</span></p>
+      <div class="start-group">
+        <button type="button" class="start-main" id="start-btn" data-i18n="start">Start chatting</button>
+      </div>
+      <div class="promise">
+        <p class="promise-badge">🔒 <span data-i18n="zero_history">Zero history</span></p>
+        <ul class="promise-list">
+          <li data-i18n="p1">No signup, no profile</li>
+          <li data-i18n="p2">Chats are temporary</li>
+          <li data-i18n="p3">Nothing is saved on a server</li>
+        </ul>
+        <p class="fine" data-i18n="fine">Messages are end-to-end encrypted between the two of you. You must be 18 or older to use this site.</p>
+      </div>
+    </div>
+    <footer class="foot"><a href="about.html">About</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="privacy.html">Privacy</a></footer>
+  </section>
+
+  <!-- Gate -->
+  <section id="screen-gate" class="screen" hidden>
+    <div class="gate-inner">
+      <div class="gate-top">
+        <button type="button" class="icon-btn" id="gate-back" aria-label="Back">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <h2 data-i18n="gate_title">Before you start</h2>
+      </div>
+      <ul class="rules card">
+        <li><b data-i18n="r_age_t">Age 18</b> <span data-i18n="r_age">You must be 18 or older. If you are younger, please leave.</span></li>
+        <li><b data-i18n="r_resp_t">Respect</b> <span data-i18n="r_resp">No harassment, threats, bullying or hate.</span></li>
+        <li><b data-i18n="r_clean_t">Clean</b> <span data-i18n="r_clean">No sexual content. Do not send or ask for it.</span></li>
+        <li><b data-i18n="r_priv_t">Private</b> <span data-i18n="r_priv">No phone numbers, links or social media.</span></li>
+        <li><b data-i18n="r_ads_t">No ads</b> <span data-i18n="r_ads">No promoting, selling or scams. Nothing illegal.</span></li>
+        <li><b data-i18n="r_rep_t">Report</b> <span data-i18n="r_rep">Report rule breakers from the chat menu.</span></li>
+      </ul>
+      <form id="gate-form" class="gate-form">
+        <fieldset class="scope card">
+          <legend data-i18n="who">Who do you want to meet?</legend>
+          <div class="scope-opts">
+            <label class="scope-opt"><input type="radio" name="scope" value="all" checked><span>🌍 <span data-i18n="worldwide">Worldwide</span></span></label>
+            <label class="scope-opt"><input type="radio" name="scope" value="bd"><span>🇧🇩 <span data-i18n="only_bd">Only Bangladesh</span></span></label>
+          </div>
+          <button type="button" class="it-open" id="it-open">
+            <span aria-hidden="true">✨</span>
+            <span class="it-txt"><b data-i18n="match_int">Match by interests</b><span class="it-sum" id="it-sum"></span></span>
+            <span class="it-go" id="it-go" data-i18n="add">Add</span>
+          </button>
+        </fieldset>
+        <label class="check card"><input type="checkbox" id="chk-agree" required>
+          <span><span data-i18n="agree">I am 18 or older and agree to the rules,</span> <a href="terms.html" target="_blank" rel="noopener">Terms</a> &amp; <a href="privacy.html" target="_blank" rel="noopener">Privacy</a>.</span></label>
+        <p id="gate-error" class="gate-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-big" id="gate-submit" disabled data-i18n="start">Start chatting</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Chat -->
+  <section id="screen-chat" class="screen screen-chat" hidden>
+    <header class="chat-head card">
+      <div class="logo logo-sm" aria-hidden="true"><span class="dot dot-a"></span><span class="dot dot-b"></span></div>
+      <div class="head-text">
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+        <span class="head-sub"><span class="online" id="online" hidden><i aria-hidden="true"></i><b id="online-count">0</b> <span data-i18n="online">online</span></span></span>
+      </div>
+      <div class="menu-wrap">
+        <button type="button" class="icon-btn" id="menu-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Chat options">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg>
+        </button>
+        <div class="menu card" id="chat-menu" role="menu" hidden>
+          <button type="button" role="menuitem" id="btn-end">🚪 <span id="btn-end-l" data-i18n="end_chat">End chat</span></button>
+          <button type="button" role="menuitem" class="danger" id="btn-report" disabled>🚩 <span data-i18n="report">Report stranger</span></button>
+          <button type="button" role="menuitem" class="danger" id="btn-block" disabled>⛔ <span data-i18n="block">Block stranger</span></button>
+          <hr>
+          <button type="button" role="menuitem" id="sound-btn">🔔 <span id="sound-l"></span></button>
+          <button type="button" role="menuitem" class="theme-btn">🌙 <span data-i18n="dark">Dark mode</span></button>
+        </div>
+      </div>
+    </header>
+    <p class="net-banner" id="net-banner" role="status" hidden></p>
+    <div class="messages" id="messages" aria-live="polite"></div>
+    <div class="typing" id="typing" hidden><span></span><span></span><span></span> <em data-i18n="typing">Stranger is typing</em></div>
+    <p class="composer-warn" id="composer-warn" role="alert" hidden></p>
+    <form class="composer card" id="composer" autocomplete="off">
+      <button type="button" class="next-btn" id="btn-next" disabled data-i18n="next">Next</button>
+      <textarea id="msg-input" rows="1" maxlength="500" data-i18n-ph="type_msg" placeholder="Type a message" aria-label="Message" enterkeyhint="send" disabled></textarea>
+      <button type="submit" class="send" id="send-btn" aria-label="Send" disabled>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 20.5 21 12 3 3.5l0 6.6L15 12 3 13.9z" fill="currentColor"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <dialog id="dlg-report">
+    <form method="dialog">
+      <h3 data-i18n="report_t">Report and next</h3>
+      <p data-i18n="report_d">Pick a reason. The chat ends, the stranger is blocked on this phone, and we find you someone new.</p>
+      <div class="report-picks">
+        <button type="submit" class="pick" value="spam">📢 <span><b data-i18n="rp_spam">Spam, ads or selling</b></span></button>
+        <button type="submit" class="pick" value="bot">🤖 <span><b data-i18n="rp_bot">Bot or AI</b></span></button>
+        <button type="submit" class="pick" value="harassment">⚠️ <span><b data-i18n="rp_abuse">Abuse or harassment</b></span></button>
+        <button type="submit" class="pick" value="underage">🚨 <span><b data-i18n="rp_under">Underage or unsafe</b></span></button>
+      </div>
+      <div class="dlg-buttons"><button type="button" class="btn btn-ghost" data-close data-i18n="cancel">Cancel</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-block">
+    <form method="dialog">
+      <h3 data-i18n="block_t">Block this stranger?</h3>
+      <p data-i18n="block_d">The chat will end and you will not be matched with them again on this phone.</p>
+      <div class="dlg-buttons">
+        <button type="button" class="btn btn-ghost" data-close data-i18n="cancel">Cancel</button>
+        <button type="submit" class="btn btn-danger" value="block" data-i18n="block_b">Block</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-leave">
+    <form method="dialog">
+      <h3 data-i18n="leave_t">Leave this chat?</h3>
+      <p data-i18n="leave_d">The other person will see that you left.</p>
+      <div class="dlg-buttons">
+        <button type="submit" class="btn btn-ghost" value="stay" data-i18n="stay">Stay</button>
+        <button type="submit" class="btn btn-danger" value="leave" data-i18n="leave">Leave chat</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-it">
+    <h3 data-i18n="match_int">Match by interests</h3>
+    <p class="dlg-note" data-i18n="it_lead">Pick up to 8. We look for someone who shares them. If nobody does within a few seconds, you meet anyone.</p>
+    <div class="it-pills" id="it-pills"></div>
+    <div class="dlg-buttons">
+      <button type="button" class="btn btn-ghost" id="it-off" data-i18n="turn_off">Turn off</button>
+      <button type="button" class="btn btn-primary" id="it-save" data-i18n="use_int">Use these interests</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/mqtt.min.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
