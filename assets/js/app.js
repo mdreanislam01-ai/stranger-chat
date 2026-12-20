@@ -19,7 +19,7 @@
   /* ---------- text ---------- */
   var I18N = {
     en: {
-      home_title: "Talk to one random stranger.", home_lead: "Text only. No signup.", online_now: "strangers online now", start: "Start chatting",
+      home_title: "Say hi to someone new.", home_lead: "Anonymous text chat. No signup, no app.", online_now: "strangers online now", start: "Start chatting",
       zero_history: "Zero history", p1: "No signup, no profile", p2: "Chats are temporary", p3: "Nothing is saved on a server",
       fine: "Messages are end-to-end encrypted between the two of you. You must be 18 or older to use this site.",
       gate_title: "Before you start", r_age_t: "Age 18", r_age: "You must be 18 or older. If you are younger, please leave.",
@@ -42,7 +42,7 @@
       slow: "Slow down a little."
     },
     bn: {
-      home_title: "একজন অচেনা মানুষের সাথে কথা বলুন।", home_lead: "শুধু টেক্সট। সাইন আপ লাগবে না।", online_now: "জন অচেনা এখন অনলাইনে", start: "চ্যাট শুরু করুন",
+      home_title: "নতুন কারো সাথে হাই বলুন।", home_lead: "নাম পরিচয় ছাড়া টেক্সট চ্যাট। সাইন আপ বা অ্যাপ লাগবে না।", online_now: "জন অচেনা এখন অনলাইনে", start: "চ্যাট শুরু করুন",
       zero_history: "কোনো হিস্ট্রি নেই", p1: "সাইন আপ নেই, প্রোফাইল নেই", p2: "চ্যাট সাময়িক", p3: "কোনো সার্ভারে কিছু জমা থাকে না",
       fine: "আপনাদের দুজনের মেসেজ এন্ড-টু-এন্ড এনক্রিপ্টেড। এই সাইট ব্যবহার করতে আপনার বয়স ১৮ বা তার বেশি হতে হবে।",
       gate_title: "শুরু করার আগে", r_age_t: "বয়স ১৮", r_age: "আপনার বয়স ১৮ বা তার বেশি হতে হবে। কম হলে দয়া করে চলে যান।",

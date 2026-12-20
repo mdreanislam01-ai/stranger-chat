@@ -1,5 +1,5 @@
 window.SC_CONFIG = {
-  siteName: "Stranger Talk",
+  siteName: "Stranger Talk BD",
   // Change this once. It separates your site's users from everyone else on the public broker.
   namespace: "strangertalk-bd-7f3a91/v1",
   // Free public MQTT-over-WebSocket brokers. The first one that connects is used.
