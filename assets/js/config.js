@@ -10,7 +10,7 @@ window.SC_CONFIG = {
   ],
   // Optional: a Formspree / Google Apps Script URL that receives reports. Leave "" to only block locally.
   reportEndpoint: "",
-  contactEmail: "contact@example.com",
+  contactEmail: "mdreanislam01@gmail.com",
   // After this many seconds without a matching interest, match anyone.
   interestWaitSec: 6
 };
